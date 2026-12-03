@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RegExp Labs</title>
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+    <link rel="stylesheet" href="css/estilos.css"/>
+</head>
+<body>
+    <header>
+        <div class="px-3 py-2 fixed-top" id="header">
+            <div class="container">
+                <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
+                    <a href="index.html"
+                        class="d-flex align-items-center my-2 my-lg-0 me-lg-auto text-white text-decoration-none">
+                        <img src="img/logo.png" alt="Logo ExpReg Labs" width="120" height="60" class="me-2" />
+                    </a>
+
+                    <ul class="nav col-12 col-lg-auto my-2 justify-content-center my-md-0 text-small nav-bar">
+                        <li class="text-center">
+                            <a href="index.html" class="nav-link text-white">
+                                <i class="bi bi-book fs-4 d-block"></i>
+                                Lab Teórico
+                            </a>
+                        </li>
+                        <li class="text-center">
+                            <a href="pages/labPractico.html" class="nav-link text-white">
+                                <i class="bi bi-terminal fs-4 d-block"></i>
+                                Lab Práctico
+                            </a>
+                        </li>
+                        <li class="text-center">
+                            <a href="pages/creditos.html" class="nav-link text-white">
+                                <i class="bi bi-people fs-4 d-block"></i>
+                                Créditos
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container-lg">
+        <div class="row">
+            <div class="col-12">
+                <div class="shadow-lg p-3 mt-4 mb-5 bg-body rounded">
+                    <h3>Expresiones regulares (RegExp) en JavaScript</h3>
+                    <p>
+                        Una expresión regular es un patrón que describe un conjunto de cadenas de texto.
+                        Se usan para buscar, validar, extraer o reemplazar partes de un texto. En JavaScript
+                        son objetos de tipo <code>RegExp</code>.
+                    </p>
+
+                    <h4>1. ¿Cómo se crean en JavaScript?</h4>
+                    <p>Existen dos formas:</p>
+                    <ul>
+                        <li>
+                            <span class="fw-bold">Notación literal:</span> el patrón va entre barras
+                            <code>/patron/banderas</code>. Se compila al cargar el script, y es la forma más usada
+                            cuando el patrón es fijo.
+                            <br /><code>const regex = /hola/i;</code>
+                        </li>
+                        <li>
+                            <span class="fw-bold">Constructor <code>RegExp</code>:</span>
+                            <code>new RegExp("patron", "banderas")</code>. Se compila en tiempo de ejecución,
+                            útil cuando el patrón se construye dinámicamente (por ejemplo, con lo que escribe el usuario).
+                            Las barras invertidas deben escaparse dentro del string.
+                            <br /><code>const regex = new RegExp("hola", "i");</code>
+                            <br /><code>const digitos = new RegExp("\\d+", "g");</code>
+                        </li>
+                    </ul>
+
+                    <h4>2. Parámetros para construirlas</h4>
+                    <p>Una ExpReg se compone de dos partes: el <span class="fw-bold">patrón</span> y las <span class="fw-bold">banderas</span> (opcionales).</p>
+
+                    <h5>Banderas (flags)</h5>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-sm align-middle">
+                            <thead class="table-light">
+                                <tr><th>Bandera</th><th>Nombre</th><th>Descripción</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><code>g</code></td><td>global</td><td>Busca todas las coincidencias, no solo la primera.</td></tr>
+                                <tr><td><code>i</code></td><td>ignore case</td><td>Ignora mayúsculas y minúsculas.</td></tr>
+                                <tr><td><code>m</code></td><td>multiline</td><td><code>^</code> y <code>$</code> actúan sobre cada línea.</td></tr>
+                                <tr><td><code>s</code></td><td>dotAll</td><td>El punto <code>.</code> también coincide con saltos de línea.</td></tr>
+                                <tr><td><code>u</code></td><td>unicode</td><td>Habilita soporte completo de Unicode.</td></tr>
+                                <tr><td><code>y</code></td><td>sticky</td><td>Busca solo desde la posición <code>lastIndex</code>.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h5>Elementos del patrón</h5>
+
+
+                    <h5 class="mt-4"><code>\d</code> — Dígito</h5>
+                    <div class="consola mb-3">
+                        <div class="consola-barra">
+                            <span class="punto" style="background:#ff5f56"></span>
+                            <span class="punto" style="background:#ffbd2e"></span>
+                            <span class="punto" style="background:#27c93f"></span>
+                            <span class="titulo">Consola — \d</span>
+                        </div>
+                        <pre><span class="cm">// Busca UN dígito (0-9) en cualquier parte del texto</span>
+                        <span class="kw">const</span> regex = <span class="rx">/\d/</span>;
+                        console.log(regex.test(<span class="str">&quot;abc5&quot;</span>));
+                        <span class="out">&gt; true</span>
+                        console.log(regex.test(<span class="str">&quot;abc&quot;</span>));
+                        <span class="out">&gt; false</span></pre>
+                        </div>
+                    <p><code>\d</code> representa <span class="fw-bold">un solo carácter numérico</span> del 0 al 9. Como el patrón no tiene anclas
+                    (<code>^</code> ni <code>$</code>), <code>test()</code> devuelve <code>true</code> si el texto contiene un dígito en cualquier posición:
+                    "abc5" lo tiene, "abc" no. Su opuesto es <code>\D</code> (cualquier carácter que <em>no</em> sea dígito).</p>
+
+                    <h5 class="mt-4"><code>\w</code> — Carácter de palabra</h5>
+                    <div class="consola mb-3">
+                        <div class="consola-barra">
+                            <span class="punto" style="background:#ff5f56"></span>
+                            <span class="punto" style="background:#ffbd2e"></span>
+                            <span class="punto" style="background:#27c93f"></span>
+                            <span class="titulo">Consola — \w</span>
+                        </div>
+                        <pre><span class="cm">// Busca letras, números o guion bajo, uno por uno (g = todas)</span>
+                        <span class="kw">const</span> regex = <span class="rx">/\w/g</span>;
+                        console.log(<span class="str">&quot;a-b_1&quot;</span>.match(regex));
+                        <span class="out">&gt; [&quot;a&quot;, &quot;b&quot;, &quot;_&quot;, &quot;1&quot;]</span></pre>
+                    </div>
+                    <p><code>\w</code> coincide con <span class="fw-bold">un carácter de palabra</span>: letras (a-z, A-Z), números (0-9) y el guion bajo <code>_</code>.
+                    En el ejemplo el guion <code>-</code> se ignora porque no es de palabra. Usamos la bandera <code>g</code> para obtener todas las coincidencias y no solo la primera.
+                    Ojo: <code>\w</code> no incluye tildes ni la ñ. Su opuesto es <code>\W</code>.</p>
+
+                    <h5 class="mt-4"><code>\s</code> — Espacio en blanco</h5>
+                    <div class="consola mb-3">
+                        <div class="consola-barra">
+                            <span class="punto" style="background:#ff5f56"></span>
+                            <span class="punto" style="background:#ffbd2e"></span>
+                            <span class="punto" style="background:#27c93f"></span>
+                            <span class="titulo">Consola — \s</span>
+                        </div>
+                        <pre><span class="cm">// Separa un texto por cada espacio en blanco</span>
+                        <span class="kw">const</span> regex = <span class="rx">/\s/</span>;
+                        console.log(<span class="str">&quot;hola mundo&quot;</span>.split(regex));
+                        <span class="out">&gt; [&quot;hola&quot;, &quot;mundo&quot;]</span></pre>
+                    </div>
+                    <p><code>\s</code> coincide con <span class="fw-bold">un carácter de espacio en blanco</span>: espacio, tabulador (<code>\t</code>) o salto de línea (<code>\n</code>).
+                        Aquí lo usamos con <code>split()</code> para cortar el texto en cada espacio. Su opuesto es <code>\S</code> (cualquier cosa que no sea espacio).</p>
+
+                    <h5 class="mt-4"><code>.</code> — Cualquier carácter</h5>
+                    <div class="consola mb-3">
+                        <div class="consola-barra">
+                            <span class="punto" style="background:#ff5f56"></span>
+                            <span class="punto" style="background:#ffbd2e"></span>
+                            <span class="punto" style="background:#27c93f"></span>
+                            <span class="titulo">Consola — .</span>
+                        </div>
+                        <pre><span class="cm">// El punto reemplaza exactamente UN carácter cualquiera</span>
+                        <span class="kw">const</span> regex = <span class="rx">/c.t/</span>;
+                        console.log(regex.test(<span class="str">&quot;cat&quot;</span>));
+                        <span class="out">&gt; true</span>
+                        console.log(regex.test(<span class="str">&quot;c9t&quot;</span>));
+                        <span class="out">&gt; true</span>
+                        console.log(regex.test(<span class="str">&quot;ct&quot;</span>));
+                        <span class="out">&gt; false</span></pre>
+                    </div>
+                    <p>El punto <code>.</code> coincide con <span class="fw-bold">cualquier carácter</span> (excepto salto de línea), pero siempre uno solo.
+                    El patrón <code>/c.t/</code> busca una "c", luego un carácter cualquiera y luego una "t": "cat" y "c9t" cumplen, pero "ct" no porque
+                    falta el carácter del medio. Si quieres buscar un punto de verdad, debes escaparlo: <code>\.</code></p>
+
+                    <h5 class="mt-4"><code>\.</code> — Escape con barra invertida</h5>
+                    <div class="consola mb-3">
+                        <div class="consola-barra">
+                            <span class="punto" style="background:#ff5f56"></span>
+                            <span class="punto" style="background:#ffbd2e"></span>
+                            <span class="punto" style="background:#27c93f"></span>
+                            <span class="titulo">Consola — \.</span>
+                        </div>
+                        <pre><span class="cm">// Sin escape el punto vale por cualquier carácter; con escape es un punto literal</span>
+                        console.log(<span class="str">&quot;3.14&quot;</span>.split(<span class="rx">/\./</span>));
+                        <span class="out">&gt; [&quot;3&quot;, &quot;14&quot;]</span>
+                        console.log(<span class="str">&quot;3x14&quot;</span>.split(<span class="rx">/\./</span>));
+                        <span class="out">&gt; [&quot;3x14&quot;]</span></pre>
+                    </div>
+                    <p>La barra invertida <code>\</code> convierte un carácter especial en <span class="fw-bold">carácter normal</span>. Los símbolos con significado propio
+                    (<code>. * + ? ^ $ ( ) [ ] { } | \</code>) deben escaparse si quieres buscarlos tal cual. <code>\.</code> solo coincide con un punto real,
+                    por eso "3.14" se divide y "3x14" no.</p>
+
+                    <h5 class="mt-4"><code>[abc]</code> — Conjunto de caracteres</h5>
+                    <div class="consola mb-3">
+                        <div class="consola-barra">
+                            <span class="punto" style="background:#ff5f56"></span>
+                            <span class="punto" style="background:#ffbd2e"></span>
+                            <span class="punto" style="background:#27c93f"></span>
+                            <span class="titulo">Consola — [abc]</span>
+                        </div>
+                        <pre><span class="cm">// Acepta UNO de los caracteres dentro de los corchetes</span>
+                        <span class="kw">const</span> regex = <span class="rx">/gr[ae]y/</span>;
+                        console.log(regex.test(<span class="str">&quot;gray&quot;</span>));
+                        <span class="out">&gt; true</span>
+                        console.log(regex.test(<span class="str">&quot;grey&quot;</span>));
+                        <span class="out">&gt; true</span>
+                        console.log(regex.test(<span class="str">&quot;griy&quot;</span>));
+                        <span class="out">&gt; false</span></pre>
+                    </div>
+                    <p>Los corchetes definen un <span class="fw-bold">conjunto</span>: en esa posición debe haber <em>uno</em> de los caracteres listados.
+                    <code>/gr[ae]y/</code> busca "gr", luego una "a" o una "e", y luego "y". Por eso "gray" y "grey" coinciden, pero "griy" no.</p>
+
+                    <h5 class="mt-4"><code>[a-z]</code> — Rangos</h5>
+                    <div class="consola mb-3">
+                        <div class="consola-barra">
+                            <span class="punto" style="background:#ff5f56"></span>
+                            <span class="punto" style="background:#ffbd2e"></span>
+                            <span class="punto" style="background:#27c93f"></span>
+                            <span class="titulo">Consola — [a-z]</span>
+                        </div>
+                        <pre><span class="cm">// Un guion dentro de los corchetes define un rango</span>
+                        <span class="kw">const</span> regex = <span class="rx">/^[a-c]$/</span>;
+                        console.log(regex.test(<span class="str">&quot;b&quot;</span>));
+                        <span class="out">&gt; true</span>
+                        console.log(regex.test(<span class="str">&quot;d&quot;</span>));
+                        <span class="out">&gt; false</span>
+                        <span class="cm">// Se pueden combinar rangos: [a-zA-Z0-9]</span></pre>
+                    </div>
+                    <p>Dentro de un conjunto, <code>a-c</code> equivale a escribir <code>abc</code>. Los rangos más comunes son <code>[a-z]</code> (minúsculas),
+                    <code>[A-Z]</code> (mayúsculas) y <code>[0-9]</code> (dígitos, igual que <code>\d</code>). Aquí <code>^</code> y <code>$</code> exigen que el texto sea
+                    <em>solo</em> una letra entre a y c: "b" sí, "d" no.</p>
+
+                    <h5 class="mt-4"><code>[^abc]</code> — Conjunto negado</h5>
+                    <div class="consola mb-3">
+                        <div class="consola-barra">
+                            <span class="punto" style="background:#ff5f56"></span>
+                            <span class="punto" style="background:#ffbd2e"></span>
+                            <span class="punto" style="background:#27c93f"></span>
+                            <span class="titulo">Consola — [^abc]</span>
+                        </div>
+                        <pre><span class="cm">// Con ^ dentro de los corchetes buscamos todo EXCEPTO esos caracteres</span>
+                        <span class="kw">const</span> regex = <span class="rx">/[^aeiou]/g</span>;
+                        console.log(<span class="str">&quot;hola&quot;</span>.match(regex));
+                        <span class="out">&gt; [&quot;h&quot;, &quot;l&quot;]</span></pre>
+                    </div>
+                    <p>Cuando <code>^</code> es lo primero dentro de los corchetes, <span class="fw-bold">niega</span> el conjunto: coincide con cualquier carácter que
+                    <em>no</em> esté en la lista. <code>/[^aeiou]/g</code> encuentra todo lo que no sea vocal, así que de "hola" devuelve "h" y "l".
+                    Importante: este <code>^</code> no tiene nada que ver con el <code>^</code> de "inicio de texto".</p>
+
+                    <h5 class="mt-4"><code>^</code> y <code>$</code> — Inicio y fin</h5>
+                    <div class="consola mb-3">
+                        <div class="consola-barra">
+                            <span class="punto" style="background:#ff5f56"></span>
+                            <span class="punto" style="background:#ffbd2e"></span>
+                            <span class="punto" style="background:#27c93f"></span>
+                            <span class="titulo">Consola — ^ $</span>
+                        </div>
+                        <pre><span class="cm">// ^ = el texto DEBE empezar así | $ = el texto DEBE terminar así</span>
+                        <span class="kw">const</span> regex = <span class="rx">/^\d{4}$/</span>;
+                        console.log(regex.test(<span class="str">&quot;2026&quot;</span>));
+                        <span class="out">&gt; true</span>
+                        console.log(regex.test(<span class="str">&quot;20266&quot;</span>));
+                        <span class="out">&gt; false</span>
+                        console.log(regex.test(<span class="str">&quot;año 2026&quot;</span>));
+                        <span class="out">&gt; false</span>
+                        <span class="cm">// Cada ancla por separado:</span>
+                        console.log(<span class="rx">/^hola/</span>.test(<span class="str">&quot;hola mundo&quot;</span>));
+                        <span class="out">&gt; true</span>
+                        console.log(<span class="rx">/mundo$/</span>.test(<span class="str">&quot;hola mundo&quot;</span>));
+                        <span class="out">&gt; true</span>
+                        console.log(<span class="rx">/^hola/</span>.test(<span class="str">&quot;di hola&quot;</span>));
+                        <span class="out">&gt; false</span></pre>
+                    </div>
+                    <p><code>^</code> marca el <span class="fw-bold">inicio</span> del texto y <code>$</code> el <span class="fw-bold">final</span>. Al poner un patrón entre ambos,
+                    estamos pidiendo que <em>todo</em> el texto cumpla el patrón, no solo una parte. En <code>/^\d{4}$/</code>, <code>\d</code> busca un dígito y
+                    <code>{4}</code> indica que deben ser exactamente 4; como está entre <code>^</code> y <code>$</code>, el texto completo debe ser 4 dígitos:
+                    "2026" sí, "20266" no (son 5) y "año 2026" tampoco (tiene letras antes). Sin las anclas, <code>/\d{4}/</code> aceptaría los tres casos porque
+                    solo busca 4 dígitos <em>en cualquier parte</em>.</p>
+
+                    <h5 class="mt-4"><code>\b</code> — Límite de palabra</h5>
+                    <div class="consola mb-3">
+                        <div class="consola-barra">
+                            <span class="punto" style="background:#ff5f56"></span>
+                            <span class="punto" style="background:#ffbd2e"></span>
+                            <span class="punto" style="background:#27c93f"></span>
+                            <span class="titulo">Consola — \b</span>
+                        </div>
+                        <pre><span class="cm">// Busca la palabra completa, no un pedazo de otra</span>
+                        <span class="kw">const</span> regex = <span class="rx">/\bsol\b/</span>;
+                        console.log(regex.test(<span class="str">&quot;el sol brilla&quot;</span>));
+                        <span class="out">&gt; true</span>
+                        console.log(regex.test(<span class="str">&quot;un girasol&quot;</span>));
+                        <span class="out">&gt; false</span></pre>
+                    </div>
+                    <p><code>\b</code> no consume ningún carácter: marca el <span class="fw-bold">borde</span> entre una palabra y algo que no es palabra (espacio, signo o inicio/fin de texto).
+                    <code>/\bsol\b/</code> solo acepta "sol" como palabra aislada: en "girasol" la palabra continúa antes de "sol", así que no hay límite y no coincide.</p>
+
+                    <h5 class="mt-4"><code>*</code> — Cero o más veces</h5>
+                    <div class="consola mb-3">
+                        <div class="consola-barra">
+                            <span class="punto" style="background:#ff5f56"></span>
+                            <span class="punto" style="background:#ffbd2e"></span>
+                            <span class="punto" style="background:#27c93f"></span>
+                            <span class="titulo">Consola — *</span>
+                        </div>
+                        <pre><span class="cm">// El carácter anterior puede aparecer 0 o más veces</span>
+                        <span class="kw">const</span> regex = <span class="rx">/^ab*c$/</span>;
+                        console.log(regex.test(<span class="str">&quot;ac&quot;</span>));
+                        <span class="out">&gt; true</span>
+                        console.log(regex.test(<span class="str">&quot;abbbc&quot;</span>));
+                        <span class="out">&gt; true</span>
+                        console.log(regex.test(<span class="str">&quot;adc&quot;</span>));
+                        <span class="out">&gt; false</span></pre>
+                    </div>
+                    <p><code>*</code> aplica al carácter que tiene a su izquierda y significa <span class="fw-bold">"cero o más repeticiones"</span>. En <code>/^ab*c$/</code>
+                        la "a" y la "c" son obligatorias, pero la "b" puede no aparecer ("ac"), aparecer una vez o muchas ("abbbc"). "adc" falla porque "d" no es "b".</p>
+
+                    <h5 class="mt-4"><code>+</code> — Una o más veces</h5>
+                    <div class="consola mb-3">
+                        <div class="consola-barra">
+                            <span class="punto" style="background:#ff5f56"></span>
+                            <span class="punto" style="background:#ffbd2e"></span>
+                            <span class="punto" style="background:#27c93f"></span>
+                            <span class="titulo">Consola — +</span>
+                        </div>
+                        <pre><span class="cm">// El carácter anterior debe aparecer AL MENOS una vez</span>
+                        <span class="kw">const</span> regex = <span class="rx">/^ab+c$/</span>;
+                        console.log(regex.test(<span class="str">&quot;ac&quot;</span>));
+                        <span class="out">&gt; false</span>
+                        console.log(regex.test(<span class="str">&quot;abc&quot;</span>));
+                        <span class="out">&gt; true</span>
+                        console.log(regex.test(<span class="str">&quot;abbbc&quot;</span>));
+                        <span class="out">&gt; true</span></pre>
+                    </div>
+                    <p><code>+</code> es como <code>*</code> pero <span class="fw-bold">exige al menos una</span> repetición. Por eso "ac" ahora es falso: no tiene ninguna "b".
+                        Un uso muy común es <code>\d+</code>, que encuentra números de cualquier longitud ("7", "42", "2026").</p>
+
+                    <h5 class="mt-4"><code>?</code> — Opcional (cero o una vez)</h5>
+                    <div class="consola mb-3">
+                        <div class="consola-barra">
+                            <span class="punto" style="background:#ff5f56"></span>
+                            <span class="punto" style="background:#ffbd2e"></span>
+                            <span class="punto" style="background:#27c93f"></span>
+                            <span class="titulo">Consola — ?</span>
+                        </div>
+                        <pre><span class="cm">// El carácter anterior puede estar o no estar</span>
+                        <span class="kw">const</span> regex = <span class="rx">/^colou?r$/</span>;
+                        console.log(regex.test(<span class="str">&quot;color&quot;</span>));
+                        <span class="out">&gt; true</span>
+                        console.log(regex.test(<span class="str">&quot;colour&quot;</span>));
+                        <span class="out">&gt; true</span>
+                        console.log(regex.test(<span class="str">&quot;colouur&quot;</span>));
+                        <span class="out">&gt; false</span></pre>
+                    </div>
+                    <p><code>?</code> vuelve <span class="fw-bold">opcional</span> al carácter anterior: puede aparecer cero o una vez, nunca más.
+                     Así <code>/^colou?r$/</code> acepta la variante americana "color" y la británica "colour", pero no "colouur".</p>
+
+                    <h5 class="mt-4"><code>{n}</code> — Cantidad exacta</h5>
+                    <div class="consola mb-3">
+                        <div class="consola-barra">
+                            <span class="punto" style="background:#ff5f56"></span>
+                            <span class="punto" style="background:#ffbd2e"></span>
+                            <span class="punto" style="background:#27c93f"></span>
+                            <span class="titulo">Consola — {n}</span>
+                        </div>
+                        <pre><span class="cm">// Exactamente n repeticiones del carácter anterior</span>
+                        <span class="kw">const</span> regex = <span class="rx">/^a{3}$/</span>;
+                        console.log(regex.test(<span class="str">&quot;aaa&quot;</span>));
+                        <span class="out">&gt; true</span>
+                        console.log(regex.test(<span class="str">&quot;aa&quot;</span>));
+                        <span class="out">&gt; false</span>
+                        console.log(regex.test(<span class="str">&quot;aaaa&quot;</span>));
+                        <span class="out">&gt; false</span></pre>
+                    </div>
+                    <p>Las llaves con un número indican <span class="fw-bold">cuántas veces exactas</span> se repite el elemento anterior. <code>a{3}</code> equivale a escribir
+                    <code>aaa</code>. Con las anclas, "aa" (muy corto) y "aaaa" (muy largo) fallan. Es la misma idea de <code>\d{4}</code> para pedir 4 dígitos.</p>
+
+                    <h5 class="mt-4"><code>{n,m}</code> — Rango de repeticiones</h5>
+                    <div class="consola mb-3">
+                        <div class="consola-barra">
+                            <span class="punto" style="background:#ff5f56"></span>
+                            <span class="punto" style="background:#ffbd2e"></span>
+                            <span class="punto" style="background:#27c93f"></span>
+                            <span class="titulo">Consola — {n,m}</span>
+                        </div>
+                        <pre><span class="cm">// Entre n y m repeticiones (si omites m, es &quot;n o más&quot;: {n,})</span>
+                        <span class="kw">const</span> regex = <span class="rx">/^\d{2,4}$/</span>;
+                        console.log(regex.test(<span class="str">&quot;12&quot;</span>));
+                        <span class="out">&gt; true</span>
+                        console.log(regex.test(<span class="str">&quot;1234&quot;</span>));
+                        <span class="out">&gt; true</span>
+                        console.log(regex.test(<span class="str">&quot;1&quot;</span>));
+                        <span class="out">&gt; false</span>
+                        console.log(regex.test(<span class="str">&quot;12345&quot;</span>));
+                        <span class="out">&gt; false</span></pre>
+                    </div>
+                    <p><code>{2,4}</code> permite <span class="fw-bold">de 2 a 4</span> repeticiones. El texto "12" y "1234" son válidos; "1" no llega al mínimo
+                        y "12345" se pasa del máximo. Variantes: <code>{2,}</code> significa "2 o más" y <code>{0,1}</code> equivale a <code>?</code>.</p>
+
+                    <h5 class="mt-4"><code>(...)</code> — Grupo de captura</h5>
+                    <div class="consola mb-3">
+                        <div class="consola-barra">
+                            <span class="punto" style="background:#ff5f56"></span>
+                            <span class="punto" style="background:#ffbd2e"></span>
+                            <span class="punto" style="background:#27c93f"></span>
+                            <span class="titulo">Consola — ( )</span>
+                        </div>
+                        <pre><span class="cm">// Los paréntesis agrupan y &quot;guardan&quot; lo encontrado: $1, $2, $3...</span>
+                        <span class="kw">const</span> regex = <span class="rx">/(\d{4})-(\d{2})-(\d{2})/</span>;
+                        console.log(<span class="str">&quot;2026-12-02&quot;</span>.replace(regex, <span class="str">&quot;$3/$2/$1&quot;</span>));
+                        <span class="out">&gt; &quot;02/12/2026&quot;</span></pre>
+                    </div>
+                    <p>Cada par de paréntesis crea un <span class="fw-bold">grupo</span> numerado de izquierda a derecha: <code>$1</code> es el año, <code>$2</code> el mes y
+                    <code>$3</code> el día. En el reemplazo reordenamos los grupos para pasar de formato año-mes-día a día/mes/año. Los grupos también sirven para
+                    aplicar un cuantificador a varios caracteres a la vez, como en <code>(ab)+</code>.</p>
+
+                    <h5 class="mt-4"><code>a|b</code> — Alternativa (O)</h5>
+                    <div class="consola mb-3">
+                        <div class="consola-barra">
+                            <span class="punto" style="background:#ff5f56"></span>
+                            <span class="punto" style="background:#ffbd2e"></span>
+                            <span class="punto" style="background:#27c93f"></span>
+                            <span class="titulo">Consola — |</span>
+                        </div>
+                        <pre><span class="cm">// El texto puede coincidir con una opción O con la otra</span>
+                        <span class="kw">const</span> regex = <span class="rx">/^(gato|perro)$/</span>;
+                        console.log(regex.test(<span class="str">&quot;gato&quot;</span>));
+                        <span class="out">&gt; true</span>
+                        console.log(regex.test(<span class="str">&quot;perro&quot;</span>));
+                        <span class="out">&gt; true</span>
+                        console.log(regex.test(<span class="str">&quot;pez&quot;</span>));
+                        <span class="out">&gt; false</span></pre>
+                    </div>
+                    <p>La barra vertical <code>|</code> funciona como un <span class="fw-bold">"o"</span>. Se encierra en un grupo con paréntesis para limitar
+                        hasta dónde llegan las opciones: <code>^(gato|perro)$</code> acepta exactamente "gato" o exactamente "perro". Sin el grupo, las anclas
+                        afectarían solo a la primera y a la última opción.</p>
+
+                    <h4 class="mt-4">3. Ejemplo integrador</h4>
+                    <p>Ahora combinamos varios de los elementos anteriores. El siguiente código valida un correo electrónico y extrae los números telefónicos de un texto:</p>
+
+                    <div class="consola mb-3">
+                        <div class="consola-barra">
+                            <span class="punto" style="background:#ff5f56"></span>
+                            <span class="punto" style="background:#ffbd2e"></span>
+                            <span class="punto" style="background:#27c93f"></span>
+                            <span class="titulo">Consola — ejemplo.js</span>
+                        </div>
+                        <pre><span class="cm">// 1. Validar un correo (literal con bandera i)</span>
+                        <span class="kw">const</span> email = <span class="rx">/^[\w.-]+@[\w-]+\.[a-z]{2,}$/i</span>;
+                        console.log(email.test(<span class="str">"Ana@Correo.com"</span>));
+                        <span class="out">&gt; true</span>
+                        console.log(email.test(<span class="str">"ana@correo"</span>));
+                        <span class="out">&gt; false</span>
+
+                        <span class="cm">// 2. Extraer teléfonos (constructor con bandera g)</span>
+                        <span class="kw">const</span> texto = <span class="str">"Llama al 555-1234 o al 555-9876"</span>;
+                        <span class="kw">const</span> tel = <span class="kw">new</span> RegExp(<span class="str">"\\d{3}-\\d{4}"</span>, <span class="str">"g"</span>);
+                        console.log(texto.match(tel));
+                        <span class="out">&gt; ["555-1234", "555-9876"]</span>
+
+                        <span class="cm">// 3. Reemplazar usando grupos de captura</span>
+                        console.log(texto.replace(<span class="rx">/(\d{3})-(\d{4})/g</span>, <span class="str">"$1-****"</span>));
+                        <span class="out">&gt; "Llama al 555-**** o al 555-****"</span></pre>
+                    </div>
+
+                    <h4>Explicación del ejemplo</h4>
+                    <ol>
+                        <li>
+                            <span class="fw-bold">Validación del correo:</span> el patrón
+                            <code>/^[\w.-]+@[\w-]+\.[a-z]{2,}$/i</code> exige que el texto empiece (<code>^</code>)
+                            con uno o más caracteres de palabra, puntos o guiones, seguidos de <code>@</code>, un dominio,
+                            un punto literal (<code>\.</code>) y una extensión de al menos 2 letras, hasta el final (<code>$</code>).
+                            La bandera <code>i</code> permite mayúsculas, por eso <code>"Ana@Correo.com"</code> es válido.
+                            El método <code>test()</code> devuelve <code>true</code> o <code>false</code>.
+                            El segundo correo es falso porque no tiene extensión (<code>.com</code>).
+                        </li>
+                        <li>
+                            <span class="fw-bold">Extracción de teléfonos:</span> aquí la ExpReg se crea con el constructor,
+                            por eso <code>\d</code> se escribe como <code>"\\d"</code>. El patrón <code>\d{3}-\d{4}</code>
+                            busca tres dígitos, un guion y cuatro dígitos. Con la bandera <code>g</code>,
+                            <code>match()</code> devuelve un arreglo con <em>todas</em> las coincidencias (sin ella solo devolvería la primera).
+                        </li>
+                        <li>
+                            <span class="fw-bold">Reemplazo con grupos:</span> los paréntesis crean grupos de captura.
+                            En el texto de reemplazo, <code>$1</code> representa lo capturado por el primer grupo
+                            (los 3 primeros dígitos), y los últimos 4 dígitos se sustituyen por asteriscos.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <button type="button" id="btnVolverArriba" class="btn btn-primary shadow" title="Volver al inicio" aria-label="Volver al inicio">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <script src="bootstrap/js/bootstrap.min.js"></script>
+    <script src="js/teoria.js"></script>
+</body>
+</html>
