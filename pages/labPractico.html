@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RegExp Labs - Práctico</title>
+    <link rel="stylesheet" href="../bootstrap/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+    <link rel="stylesheet" href="../css/estilos.css"/>
+</head>
+<body>
+    <header>
+        <div class="px-3 py-2 fixed-top" id="header">
+            <div class="container">
+                <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
+                    <a href="../index.html"
+                        class="d-flex align-items-center my-2 my-lg-0 me-lg-auto text-white text-decoration-none">
+                        <img src="../img/logo.png" alt="Logo ExpReg Labs" width="150" height="75" class="me-2" />
+                    </a>
+
+                    <ul class="nav col-12 col-lg-auto my-2 justify-content-center my-md-0 text-small nav-bar">
+                        <li class="text-center">
+                            <a href="../index.html" class="nav-link text-white">
+                                <i class="bi bi-book fs-4 d-block"></i>
+                                Lab Teórico
+                            </a>
+                        </li>
+                        <li class="text-center">
+                            <a href="labPractico.html" class="nav-link text-white">
+                                <i class="bi bi-terminal fs-4 d-block"></i>
+                                Lab Práctico
+                            </a>
+                        </li>
+                        <li class="text-center">
+                            <a href="creditos.html" class="nav-link text-white">
+                                <i class="bi bi-people fs-4 d-block"></i>
+                                Créditos
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container-lg">
+        <div class="row">
+            <div class="col-12">
+                <div class="shadow-lg p-3 mt-4 bg-body rounded">
+                    <h3>Laboratorio práctico</h3>
+                    <p>
+                        Aquí pondrás a prueba las expresiones regulares. Son 10 pruebas ordenadas de la más fácil a la más difícil:
+                        lee la descripción, revisa cómo está conformada la expresión, escribe un texto y presiona
+                        <span class="fw-bold">Probar</span> para ver si coincide.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <section class="prueba shadow-lg p-3 mt-4 bg-body rounded">
+                    <h3>Prueba 1: Año de 4 dígitos</h3>
+                    <p>Validaremos que el texto sea un año escrito con exactamente cuatro números, sin letras ni espacios.</p>
+
+                    <p class="mb-1 fw-bold">Expresión regular:</p>
+                    <p><code class="fs-6">/^\d{4}$/</code></p>
+
+                    <p class="mb-1 fw-bold">¿Cómo está conformada?</p>
+                    <ul>
+                            <li><code>^</code> — El texto debe empezar aquí.</li>
+                            <li><code>\d</code> — Un dígito (0-9).</li>
+                            <li><code>{4}</code> — Exactamente 4 veces.</li>
+                            <li><code>$</code> — El texto debe terminar aquí.</li>
+                    </ul>
+
+                    <label for="entrada1" class="form-label fw-bold">Tu texto:</label>
+                    <input type="text" id="entrada1" class="form-control" placeholder="2026" autocomplete="off" />
+                    <div class="form-text">Escribe 4 números seguidos. Ejemplos válidos: 1999, 2026.</div>
+
+                    <div class="mt-3">
+                        <button type="button" id="btnProbar1" class="btn btn-primary">
+                            <i class="bi bi-play-fill"></i> Probar
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-limpiar">
+                            <i class="bi bi-eraser"></i> Limpiar
+                        </button>
+                    </div>
+
+                    <div id="resultado1" class="alert d-none mt-3 mb-0" role="alert"></div>
+                </section>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <section class="prueba shadow-lg p-3 mt-4 bg-body rounded">
+                    <h3>Prueba 2: Solo letras (nombre)</h3>
+                    <p>Comprobaremos que una palabra contenga únicamente letras, incluyendo tildes, diéresis y la ñ.</p>
+
+                    <p class="mb-1 fw-bold">Expresión regular:</p>
+                    <p><code class="fs-6">/^[A-Za-zÁÉÍÓÚÜáéíóúüÑñ]+$/</code></p>
+
+                    <p class="mb-1 fw-bold">¿Cómo está conformada?</p>
+                    <ul>
+                            <li><code>^</code> — Inicio del texto.</li>
+                            <li><code>[A-Za-zÁÉÍÓÚÜáéíóúüÑñ]</code> — Una letra mayúscula, minúscula, con tilde o ñ.</li>
+                            <li><code>+</code> — Una o más veces.</li>
+                            <li><code>$</code> — Fin del texto.</li>
+                    </ul>
+
+                    <label for="entrada2" class="form-label fw-bold">Tu texto:</label>
+                    <input type="text" id="entrada2" class="form-control" placeholder="María" autocomplete="off" />
+                    <div class="form-text">Escribe una sola palabra sin números, espacios ni símbolos. Ejemplos válidos: María, Peña, Luis.</div>
+
+                    <div class="mt-3">
+                        <button type="button" id="btnProbar2" class="btn btn-primary">
+                            <i class="bi bi-play-fill"></i> Probar
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-limpiar">
+                            <i class="bi bi-eraser"></i> Limpiar
+                        </button>
+                    </div>
+
+                    <div id="resultado2" class="alert d-none mt-3 mb-0" role="alert"></div>
+                </section>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <section class="prueba shadow-lg p-3 mt-4 bg-body rounded">
+                    <h3>Prueba 3: Código de producto</h3>
+                    <p>Un código de producto debe tener 3 letras mayúsculas, un guion y 3 números.</p>
+
+                    <p class="mb-1 fw-bold">Expresión regular:</p>
+                    <p><code class="fs-6">/^[A-Z]{3}-\d{3}$/</code></p>
+
+                    <p class="mb-1 fw-bold">¿Cómo está conformada?</p>
+                    <ul>
+                            <li><code>^</code> — Inicio del texto.</li>
+                            <li><code>[A-Z]{3}</code> — Exactamente 3 letras mayúsculas.</li>
+                            <li><code>-</code> — Un guion literal.</li>
+                            <li><code>\d{3}</code> — Exactamente 3 dígitos.</li>
+                            <li><code>$</code> — Fin del texto.</li>
+                    </ul>
+
+                    <label for="entrada3" class="form-label fw-bold">Tu texto:</label>
+                    <input type="text" id="entrada3" class="form-control" placeholder="ABC-123" autocomplete="off" />
+                    <div class="form-text">Formato LLL-NNN (L = letra mayúscula, N = número). Ejemplo válido: SKU-482.</div>
+
+                    <div class="mt-3">
+                        <button type="button" id="btnProbar3" class="btn btn-primary">
+                            <i class="bi bi-play-fill"></i> Probar
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-limpiar">
+                            <i class="bi bi-eraser"></i> Limpiar
+                        </button>
+                    </div>
+
+                    <div id="resultado3" class="alert d-none mt-3 mb-0" role="alert"></div>
+                </section>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <section class="prueba shadow-lg p-3 mt-4 bg-body rounded">
+                    <h3>Prueba 4: Teléfono de El Salvador</h3>
+                    <p>Los teléfonos salvadoreños tienen 8 dígitos y empiezan con 2, 6 o 7. El guion en medio es opcional.</p>
+
+                    <p class="mb-1 fw-bold">Expresión regular:</p>
+                    <p><code class="fs-6">/^[267]\d{3}-?\d{4}$/</code></p>
+
+                    <p class="mb-1 fw-bold">¿Cómo está conformada?</p>
+                    <ul>
+                            <li><code>^</code> — Inicio del texto.</li>
+                            <li><code>[267]</code> — Primer dígito: 2, 6 o 7.</li>
+                            <li><code>\d{3}</code> — Otros 3 dígitos.</li>
+                            <li><code>-?</code> — Un guion, opcional.</li>
+                            <li><code>\d{4}</code> — Los últimos 4 dígitos.</li>
+                            <li><code>$</code> — Fin del texto.</li>
+                    </ul>
+
+                    <label for="entrada4" class="form-label fw-bold">Tu texto:</label>
+                    <input type="text" id="entrada4" class="form-control" placeholder="7123-4567" autocomplete="off" />
+                    <div class="form-text">8 dígitos que empiecen con 2, 6 o 7, con o sin guion. Ejemplos válidos: 71234567, 2234-5678.</div>
+
+                    <div class="mt-3">
+                        <button type="button" id="btnProbar4" class="btn btn-primary">
+                            <i class="bi bi-play-fill"></i> Probar
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-limpiar">
+                            <i class="bi bi-eraser"></i> Limpiar
+                        </button>
+                    </div>
+
+                    <div id="resultado4" class="alert d-none mt-3 mb-0" role="alert"></div>
+                </section>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <section class="prueba shadow-lg p-3 mt-4 bg-body rounded">
+                    <h3>Prueba 5: Color hexadecimal</h3>
+                    <p>Validaremos colores CSS en formato hexadecimal, de 3 o de 6 caracteres, que empiezan con #.</p>
+
+                    <p class="mb-1 fw-bold">Expresión regular:</p>
+                    <p><code class="fs-6">/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/</code></p>
+
+                    <p class="mb-1 fw-bold">¿Cómo está conformada?</p>
+                    <ul>
+                            <li><code>^</code> — Inicio del texto.</li>
+                            <li><code>#</code> — Un símbolo # literal.</li>
+                            <li><code>(...|...)</code> — Grupo con dos opciones.</li>
+                            <li><code>[0-9a-fA-F]{3}</code> — Opción 1: 3 caracteres hexadecimales.</li>
+                            <li><code>[0-9a-fA-F]{6}</code> — Opción 2: 6 caracteres hexadecimales.</li>
+                            <li><code>$</code> — Fin del texto.</li>
+                    </ul>
+
+                    <label for="entrada5" class="form-label fw-bold">Tu texto:</label>
+                    <input type="text" id="entrada5" class="form-control" placeholder="#1a2B3c" autocomplete="off" />
+                    <div class="form-text">Escribe # seguido de 3 o 6 caracteres entre 0-9 y A-F. Ejemplos válidos: #fff, #1A2b3C.</div>
+
+                    <div class="mt-3">
+                        <button type="button" id="btnProbar5" class="btn btn-primary">
+                            <i class="bi bi-play-fill"></i> Probar
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-limpiar">
+                            <i class="bi bi-eraser"></i> Limpiar
+                        </button>
+                    </div>
+
+                    <div id="resultado5" class="alert d-none mt-3 mb-0" role="alert"></div>
+                </section>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <section class="prueba shadow-lg p-3 mt-4 bg-body rounded">
+                    <h3>Prueba 6: Hora en formato 24 horas</h3>
+                    <p>Comprobaremos una hora HH:MM entre 00:00 y 23:59. Las horas y los minutos tienen límites distintos.</p>
+
+                    <p class="mb-1 fw-bold">Expresión regular:</p>
+                    <p><code class="fs-6">/^([01]\d|2[0-3]):[0-5]\d$/</code></p>
+
+                    <p class="mb-1 fw-bold">¿Cómo está conformada?</p>
+                    <ul>
+                            <li><code>^</code> — Inicio del texto.</li>
+                            <li><code>[01]\d</code> — Horas 00 a 19: empieza con 0 o 1 y un dígito.</li>
+                            <li><code>2[0-3]</code> — Horas 20 a 23 (la otra opción del grupo).</li>
+                            <li><code>:</code> — Dos puntos literales.</li>
+                            <li><code>[0-5]\d</code> — Minutos 00 a 59.</li>
+                            <li><code>$</code> — Fin del texto.</li>
+                    </ul>
+
+                    <label for="entrada6" class="form-label fw-bold">Tu texto:</label>
+                    <input type="text" id="entrada6" class="form-control" placeholder="14:30" autocomplete="off" />
+                    <div class="form-text">Usa el formato HH:MM con dos dígitos cada uno. Ejemplos válidos: 00:00, 09:15, 23:59.</div>
+
+                    <div class="mt-3">
+                        <button type="button" id="btnProbar6" class="btn btn-primary">
+                            <i class="bi bi-play-fill"></i> Probar
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-limpiar">
+                            <i class="bi bi-eraser"></i> Limpiar
+                        </button>
+                    </div>
+
+                    <div id="resultado6" class="alert d-none mt-3 mb-0" role="alert"></div>
+                </section>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <section class="prueba shadow-lg p-3 mt-4 bg-body rounded">
+                    <h3>Prueba 7: Fecha dd/mm/aaaa</h3>
+                    <p>Validaremos una fecha con día de 01 a 31, mes de 01 a 12 y año de 4 dígitos. No comprueba cuántos días tiene cada mes.</p>
+
+                    <p class="mb-1 fw-bold">Expresión regular:</p>
+                    <p><code class="fs-6">/^(0[1-9]|[12]\d|3[01])\/(0[1-9]|1[0-2])\/\d{4}$/</code></p>
+
+                    <p class="mb-1 fw-bold">¿Cómo está conformada?</p>
+                    <ul>
+                            <li><code>^</code> — Inicio del texto.</li>
+                            <li><code>(0[1-9]|[12]\d|3[01])</code> — Día: 01-09, 10-29 o 30-31.</li>
+                            <li><code>\/</code> — Una barra literal (escapada).</li>
+                            <li><code>(0[1-9]|1[0-2])</code> — Mes: 01-09 o 10-12.</li>
+                            <li><code>\/</code> — Otra barra literal.</li>
+                            <li><code>\d{4}</code> — Año de 4 dígitos.</li>
+                            <li><code>$</code> — Fin del texto.</li>
+                    </ul>
+
+                    <label for="entrada7" class="form-label fw-bold">Tu texto:</label>
+                    <input type="text" id="entrada7" class="form-control" placeholder="02/12/2026" autocomplete="off" />
+                    <div class="form-text">Formato dd/mm/aaaa con ceros. Ejemplos válidos: 02/12/2026, 31/01/1990.</div>
+
+                    <div class="mt-3">
+                        <button type="button" id="btnProbar7" class="btn btn-primary">
+                            <i class="bi bi-play-fill"></i> Probar
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-limpiar">
+                            <i class="bi bi-eraser"></i> Limpiar
+                        </button>
+                    </div>
+
+                    <div id="resultado7" class="alert d-none mt-3 mb-0" role="alert"></div>
+                </section>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <section class="prueba shadow-lg p-3 mt-4 bg-body rounded">
+                    <h3>Prueba 8: Correo electrónico</h3>
+                    <p>Comprobaremos la estructura de un correo: nombre, arroba, dominio y una extensión de al menos 2 letras.</p>
+
+                    <p class="mb-1 fw-bold">Expresión regular:</p>
+                    <p><code class="fs-6">/^[\w.+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/</code></p>
+
+                    <p class="mb-1 fw-bold">¿Cómo está conformada?</p>
+                    <ul>
+                            <li><code>^</code> — Inicio del texto.</li>
+                            <li><code>[\w.+-]+</code> — Nombre: letras, números, _, punto, + o guion (una o más).</li>
+                            <li><code>@</code> — La arroba literal.</li>
+                            <li><code>[A-Za-z0-9-]+</code> — Primera parte del dominio.</li>
+                            <li><code>(\.[A-Za-z0-9-]+)*</code> — Subdominios opcionales, cada uno con su punto.</li>
+                            <li><code>\.[A-Za-z]{2,}</code> — Punto y extensión de 2 o más letras (.com, .sv).</li>
+                            <li><code>$</code> — Fin del texto.</li>
+                    </ul>
+
+                    <label for="entrada8" class="form-label fw-bold">Tu texto:</label>
+                    <input type="text" id="entrada8" class="form-control" placeholder="usuario@correo.com" autocomplete="off" />
+                    <div class="form-text">Escribe un correo completo. Ejemplos válidos: ana@correo.com, juan.perez@mail.edu.sv.</div>
+
+                    <div class="mt-3">
+                        <button type="button" id="btnProbar8" class="btn btn-primary">
+                            <i class="bi bi-play-fill"></i> Probar
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-limpiar">
+                            <i class="bi bi-eraser"></i> Limpiar
+                        </button>
+                    </div>
+
+                    <div id="resultado8" class="alert d-none mt-3 mb-0" role="alert"></div>
+                </section>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <section class="prueba shadow-lg p-3 mt-4 bg-body rounded">
+                    <h3>Prueba 9: Contraseña segura</h3>
+                    <p>Usaremos lookaheads (verificaciones que no consumen texto) para exigir varias condiciones a la vez: minúscula, mayúscula, número, símbolo y mínimo 8 caracteres.</p>
+
+                    <p class="mb-1 fw-bold">Expresión regular:</p>
+                    <p><code class="fs-6">/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\w\s]).{8,}$/</code></p>
+
+                    <p class="mb-1 fw-bold">¿Cómo está conformada?</p>
+                    <ul>
+                            <li><code>^</code> — Inicio del texto.</li>
+                            <li><code>(?=.*[a-z])</code> — Debe existir al menos una minúscula.</li>
+                            <li><code>(?=.*[A-Z])</code> — Debe existir al menos una mayúscula.</li>
+                            <li><code>(?=.*\d)</code> — Debe existir al menos un número.</li>
+                            <li><code>(?=.*[^\w\s])</code> — Debe existir al menos un símbolo (ni letra, número ni espacio).</li>
+                            <li><code>.{8,}</code> — Al menos 8 caracteres de cualquier tipo.</li>
+                            <li><code>$</code> — Fin del texto.</li>
+                    </ul>
+
+                    <label for="entrada9" class="form-label fw-bold">Tu texto:</label>
+                    <input type="text" id="entrada9" class="form-control" placeholder="Clave#2026" autocomplete="off" />
+                    <div class="form-text">Mínimo 8 caracteres con minúscula, MAYÚSCULA, número y símbolo. Ejemplo válido: Clave#2026.</div>
+
+                    <div class="mt-3">
+                        <button type="button" id="btnProbar9" class="btn btn-primary">
+                            <i class="bi bi-play-fill"></i> Probar
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-limpiar">
+                            <i class="bi bi-eraser"></i> Limpiar
+                        </button>
+                    </div>
+
+                    <div id="resultado9" class="alert d-none mt-3 mb-0" role="alert"></div>
+                </section>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <section class="prueba shadow-lg p-3 mt-4 bg-body rounded">
+                    <h3>Prueba 10: Dirección IPv4</h3>
+                    <p>Validaremos una IP con 4 números separados por puntos, donde cada número va de 0 a 255 sin ceros a la izquierda.</p>
+
+                    <p class="mb-1 fw-bold">Expresión regular:</p>
+                    <p><code class="fs-6">/^((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)$/</code></p>
+
+                    <p class="mb-1 fw-bold">¿Cómo está conformada?</p>
+                    <ul>
+                            <li><code>^</code> — Inicio del texto.</li>
+                            <li><code>25[0-5]</code> — Números de 250 a 255.</li>
+                            <li><code>2[0-4]\d</code> — Números de 200 a 249.</li>
+                            <li><code>1\d\d</code> — Números de 100 a 199.</li>
+                            <li><code>[1-9]?\d</code> — Números de 0 a 99 (sin cero inicial).</li>
+                            <li><code>(...\.){3}</code> — Ese bloque seguido de un punto, repetido 3 veces.</li>
+                            <li><code>(25[0-5]|...)</code> — El cuarto número, sin punto final.</li>
+                            <li><code>$</code> — Fin del texto.</li>
+                    </ul>
+
+                    <label for="entrada10" class="form-label fw-bold">Tu texto:</label>
+                    <input type="text" id="entrada10" class="form-control" placeholder="192.168.1.1" autocomplete="off" />
+                    <div class="form-text">4 números de 0 a 255 separados por puntos. Ejemplos válidos: 192.168.1.1, 8.8.8.8, 255.255.255.0.</div>
+
+                    <div class="mt-3">
+                        <button type="button" id="btnProbar10" class="btn btn-primary">
+                            <i class="bi bi-play-fill"></i> Probar
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-limpiar">
+                            <i class="bi bi-eraser"></i> Limpiar
+                        </button>
+                    </div>
+
+                    <div id="resultado10" class="alert d-none mt-3 mb-0" role="alert"></div>
+                </section>
+            </div>
+        </div>
+
+        <div class="mb-5"></div>
+    </div>
+
+    <button type="button" id="btnVolverArriba" class="btn btn-primary shadow" title="Volver al inicio" aria-label="Volver al inicio">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <script src="../bootstrap/js/bootstrap.min.js"></script>
+    <script src="../js/teoria.js"></script>
+    <script src="../js/practico.js"></script>
+</body>
+</html>
